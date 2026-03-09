@@ -106,7 +106,8 @@ function create(env, ctx) {
         "/bgclock.html":"bgclock.html",
         "/report":"reportindex.html",
         "/translations":"translationsindex.html",
-        "/clock.html":"clock.html"
+        "/clock.html":"clock.html",
+        "/budget":"budgetindex.html"
     };
 
 	Object.keys(appPages).forEach(function(page) {
@@ -122,6 +123,8 @@ function create(env, ctx) {
             locals: app.locals
         });
     });
+
+    app.use('/api/budget', bodyParser.json(), require('./lib/api/budget/')(app, null, ctx, env));
 
     app.use('/api/v1', bodyParser({
         limit: 1048576 * 50

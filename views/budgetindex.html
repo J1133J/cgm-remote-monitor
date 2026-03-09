@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget Tracker</title>
+  <link rel="shortcut icon" href="/images/favicon.ico">
+  <link rel="stylesheet" href="/css/budget.css?v=<%= locals.cachebuster %>">
+</head>
+<body>
+
+<header class="bt-header">
+  <h1>&#128181; Budget Tracker</h1>
+  <nav class="bt-tabs">
+    <button class="bt-tab active" data-tab="calendar">&#128197; Calendar</button>
+    <button class="bt-tab" data-tab="income">&#128176; Income</button>
+    <button class="bt-tab" data-tab="bills">&#129522; Bills</button>
+    <button class="bt-tab" data-tab="savings">&#127987;&#65039; Savings</button>
+    <button class="bt-tab" data-tab="settings">&#9881; Settings</button>
+  </nav>
+</header>
+
+<main class="bt-main">
+
+  <!-- ── CALENDAR TAB ──────────────────────────────────────────────────── -->
+  <section id="tab-calendar" class="bt-section active">
+    <div class="bt-calendar-controls">
+      <button id="cal-prev" class="bt-btn-icon">&#8592;</button>
+      <h2 id="cal-title">Loading…</h2>
+      <button id="cal-next" class="bt-btn-icon">&#8594;</button>
+    </div>
+    <div class="bt-summary-bar">
+      <div class="bt-summary-item">
+        <span class="bt-label">Starting Balance</span>
+        <span id="sum-start" class="bt-amount">$0.00</span>
+      </div>
+      <div class="bt-summary-item">
+        <span class="bt-label">Projected End Balance</span>
+        <span id="sum-end" class="bt-amount">$0.00</span>
+      </div>
+      <div class="bt-summary-item">
+        <span class="bt-label">Today</span>
+        <span id="sum-today" class="bt-amount">$0.00</span>
+      </div>
+    </div>
+    <div id="cal-grid" class="bt-cal-grid"></div>
+    <!-- Day detail popup -->
+    <div id="day-detail" class="bt-day-detail" style="display:none">
+      <div class="bt-day-detail-inner">
+        <button class="bt-detail-close" id="detail-close">&#10005;</button>
+        <h3 id="detail-date"></h3>
+        <p class="bt-detail-balance">Balance: <strong id="detail-balance"></strong></p>
+        <table id="detail-events" class="bt-detail-table">
+          <thead><tr><th>Type</th><th>Name</th><th>Amount</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="detail-empty" class="bt-detail-empty" style="display:none">No activity today.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INCOME TAB ────────────────────────────────────────────────────── -->
+  <section id="tab-income" class="bt-section">
+    <div class="bt-panel-header">
+      <h2>Income Sources</h2>
+      <button class="bt-btn-primary" id="income-add-btn">+ Add Income</button>
+    </div>
+
+    <div id="income-form-wrap" class="bt-form-card" style="display:none">
+      <h3 id="income-form-title">Add Income</h3>
+      <form id="income-form">
+        <input type="hidden" id="income-id">
+        <div class="bt-form-row">
+          <label>Name</label>
+          <input type="text" id="income-name" placeholder="e.g. Salary" required>
+        </div>
+        <div class="bt-form-row">
+          <label>Amount ($)</label>
+          <input type="number" id="income-amount" step="0.01" min="0" placeholder="0.00" required>
+        </div>
+        <div class="bt-form-row">
+          <label>Frequency</label>
+          <select id="income-frequency">
+            <option value="monthly">Monthly</option>
+            <option value="biweekly">Bi-weekly</option>
+            <option value="weekly">Weekly</option>
+            <option value="once">One-time</option>
+          </select>
+        </div>
+        <div class="bt-form-row">
+          <label>Day of Month (start day)</label>
+          <input type="number" id="income-day" min="1" max="31" placeholder="1" required>
+        </div>
+        <div class="bt-form-actions">
+          <button type="submit" class="bt-btn-primary">Save</button>
+          <button type="button" class="bt-btn-secondary" id="income-cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <table class="bt-table" id="income-table">
+      <thead>
+        <tr><th>Name</th><th>Amount</th><th>Frequency</th><th>Day</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="income-tbody"></tbody>
+    </table>
+  </section>
+
+  <!-- ── BILLS TAB ─────────────────────────────────────────────────────── -->
+  <section id="tab-bills" class="bt-section">
+    <div class="bt-panel-header">
+      <h2>Bills &amp; Expenses</h2>
+      <button class="bt-btn-primary" id="bills-add-btn">+ Add Bill</button>
+    </div>
+
+    <div id="bills-form-wrap" class="bt-form-card" style="display:none">
+      <h3 id="bills-form-title">Add Bill</h3>
+      <form id="bills-form">
+        <input type="hidden" id="bills-id">
+        <div class="bt-form-row">
+          <label>Name</label>
+          <input type="text" id="bills-name" placeholder="e.g. Rent" required>
+        </div>
+        <div class="bt-form-row">
+          <label>Amount ($)</label>
+          <input type="number" id="bills-amount" step="0.01" min="0" placeholder="0.00" required>
+        </div>
+        <div class="bt-form-row">
+          <label>Due Day of Month</label>
+          <input type="number" id="bills-dueday" min="1" max="31" placeholder="1" required>
+        </div>
+        <div class="bt-form-row">
+          <label>Category</label>
+          <select id="bills-category">
+            <option value="Housing">Housing</option>
+            <option value="Utilities">Utilities</option>
+            <option value="Insurance">Insurance</option>
+            <option value="Subscriptions">Subscriptions</option>
+            <option value="Food">Food</option>
+            <option value="Transportation">Transportation</option>
+            <option value="Health">Health</option>
+            <option value="Debt">Debt</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="bt-form-row bt-form-row-check">
+          <label>
+            <input type="checkbox" id="bills-reminder"> Email Reminder
+          </label>
+        </div>
+        <div class="bt-form-row" id="bills-reminder-days-row" style="display:none">
+          <label>Days Before Due</label>
+          <input type="number" id="bills-reminder-days" min="1" max="30" value="3">
+        </div>
+        <div class="bt-form-row bt-form-row-check">
+          <label>
+            <input type="checkbox" id="bills-active" checked> Active
+          </label>
+        </div>
+        <div class="bt-form-actions">
+          <button type="submit" class="bt-btn-primary">Save</button>
+          <button type="button" class="bt-btn-secondary" id="bills-cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <table class="bt-table" id="bills-table">
+      <thead>
+        <tr><th>Name</th><th>Amount</th><th>Due Day</th><th>Category</th><th>Reminder</th><th>Active</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="bills-tbody"></tbody>
+    </table>
+  </section>
+
+  <!-- ── SAVINGS TAB ───────────────────────────────────────────────────── -->
+  <section id="tab-savings" class="bt-section">
+    <div class="bt-panel-header">
+      <h2>Savings Accounts</h2>
+      <button class="bt-btn-primary" id="savings-add-btn">+ Add Account</button>
+    </div>
+
+    <div id="savings-form-wrap" class="bt-form-card" style="display:none">
+      <h3 id="savings-form-title">Add Savings Account</h3>
+      <form id="savings-form">
+        <input type="hidden" id="savings-id">
+        <div class="bt-form-row">
+          <label>Account Name</label>
+          <input type="text" id="savings-name" placeholder="e.g. Emergency Fund" required>
+        </div>
+        <div class="bt-form-row">
+          <label>Current Balance ($)</label>
+          <input type="number" id="savings-balance" step="0.01" min="0" placeholder="0.00" required>
+        </div>
+        <div class="bt-form-row">
+          <label>Goal Amount ($)</label>
+          <input type="number" id="savings-goal" step="0.01" min="0" placeholder="0.00">
+        </div>
+        <div class="bt-form-row">
+          <label>Monthly Contribution ($)</label>
+          <input type="number" id="savings-contribution" step="0.01" min="0" placeholder="0.00">
+        </div>
+        <div class="bt-form-actions">
+          <button type="submit" class="bt-btn-primary">Save</button>
+          <button type="button" class="bt-btn-secondary" id="savings-cancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="savings-cards" class="bt-savings-cards"></div>
+  </section>
+
+  <!-- ── SETTINGS TAB ──────────────────────────────────────────────────── -->
+  <section id="tab-settings" class="bt-section">
+    <div class="bt-panel-header">
+      <h2>Settings</h2>
+    </div>
+    <div class="bt-form-card">
+      <form id="settings-form">
+        <div class="bt-form-row">
+          <label>Starting / Current Balance ($)</label>
+          <input type="number" id="settings-balance" step="0.01" placeholder="0.00">
+          <p class="bt-hint">This is the balance your calendar projections start from (e.g. your checking account balance today).</p>
+        </div>
+        <div class="bt-form-row">
+          <label>Email Address for Reminders</label>
+          <input type="email" id="settings-email" placeholder="you@example.com">
+        </div>
+        <div class="bt-form-row">
+          <label>SMTP Setup</label>
+          <p class="bt-hint">Email reminders are sent via SMTP. Configure these environment variables on your server:</p>
+          <code class="bt-code-block">
+BUDGET_SMTP_HOST=smtp.gmail.com<br>
+BUDGET_SMTP_PORT=587<br>
+BUDGET_SMTP_USER=you@gmail.com<br>
+BUDGET_SMTP_PASS=your-app-password<br>
+BUDGET_SMTP_FROM=you@gmail.com
+          </code>
+        </div>
+        <div class="bt-form-actions">
+          <button type="submit" class="bt-btn-primary">Save Settings</button>
+        </div>
+      </form>
+      <div id="settings-saved" class="bt-toast" style="display:none">&#10003; Settings saved!</div>
+    </div>
+  </section>
+
+</main>
+
+<script src="/js/budget.js?v=<%= locals.cachebuster %>"></script>
+</body>
+</html>

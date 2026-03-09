@@ -50,6 +50,9 @@ require('./lib/server/bootevent')(env, language).boot(function booted (ctx) {
     var server = create(app).listen(PORT, HOSTNAME);
     console.log(translate('Listening on port'), PORT, HOSTNAME);
 
+    // Start budget email reminder scheduler
+    require('./lib/budget-reminders').init(ctx);
+
     if (ctx.bootErrors && ctx.bootErrors.length > 0) {
       return;
     }

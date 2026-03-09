@@ -1,0 +1,403 @@
+/* ── Budget Tracker Styles ─────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f0f4f8;
+  color: #1a202c;
+  min-height: 100vh;
+}
+
+/* Header */
+.bt-header {
+  background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+  color: #fff;
+  padding: 1rem 1.5rem 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.bt-header h1 {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+/* Tabs */
+.bt-tabs {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+.bt-tab {
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.7);
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  border-radius: 6px 6px 0 0;
+  transition: background 0.15s, color 0.15s;
+}
+.bt-tab:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.bt-tab.active { background: #f0f4f8; color: #2d3748; font-weight: 600; }
+
+/* Main container */
+.bt-main { max-width: 1100px; margin: 1.5rem auto; padding: 0 1rem; }
+
+/* Sections */
+.bt-section { display: none; }
+.bt-section.active { display: block; }
+
+/* Panel header */
+.bt-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.bt-panel-header h2 { font-size: 1.2rem; color: #2d3748; }
+
+/* Buttons */
+.bt-btn-primary {
+  background: #3182ce;
+  color: #fff;
+  border: none;
+  padding: 0.55rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+.bt-btn-primary:hover { background: #2b6cb0; }
+
+.bt-btn-secondary {
+  background: #e2e8f0;
+  color: #4a5568;
+  border: none;
+  padding: 0.55rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+.bt-btn-secondary:hover { background: #cbd5e0; }
+
+.bt-btn-icon {
+  background: transparent;
+  border: 1px solid #cbd5e0;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: #4a5568;
+}
+.bt-btn-icon:hover { background: #e2e8f0; }
+
+.bt-btn-danger {
+  background: transparent;
+  border: none;
+  color: #e53e3e;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.4rem;
+}
+.bt-btn-danger:hover { text-decoration: underline; }
+
+.bt-btn-edit {
+  background: transparent;
+  border: none;
+  color: #3182ce;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.4rem;
+}
+.bt-btn-edit:hover { text-decoration: underline; }
+
+/* Form card */
+.bt-form-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.bt-form-card h3 { font-size: 1rem; margin-bottom: 1rem; color: #2d3748; }
+
+.bt-form-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.9rem;
+}
+.bt-form-row label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.bt-form-row input,
+.bt-form-row select {
+  border: 1px solid #cbd5e0;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  color: #2d3748;
+  background: #f7fafc;
+  transition: border-color 0.15s;
+}
+.bt-form-row input:focus,
+.bt-form-row select:focus {
+  outline: none;
+  border-color: #3182ce;
+  background: #fff;
+}
+.bt-form-row-check { flex-direction: row; align-items: center; gap: 0.5rem; }
+.bt-form-row-check label { margin: 0; text-transform: none; font-weight: 400; font-size: 0.95rem; display: flex; align-items: center; gap: 0.4rem; }
+
+.bt-form-actions { display: flex; gap: 0.75rem; margin-top: 1rem; }
+
+.bt-hint { font-size: 0.8rem; color: #718096; margin-top: 0.3rem; }
+.bt-code-block {
+  display: block;
+  background: #2d3748;
+  color: #e2e8f0;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  margin-top: 0.4rem;
+  line-height: 1.8;
+}
+
+/* Table */
+.bt-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.bt-table th {
+  background: #edf2f7;
+  padding: 0.7rem 1rem;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #4a5568;
+}
+.bt-table td {
+  padding: 0.7rem 1rem;
+  border-top: 1px solid #f0f4f8;
+  font-size: 0.92rem;
+  color: #2d3748;
+}
+.bt-table tr:hover td { background: #f7fafc; }
+
+/* ── Calendar ──────────────────────────────────────────────────────────── */
+.bt-calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+.bt-calendar-controls h2 { font-size: 1.3rem; color: #2d3748; flex: 1; text-align: center; }
+
+.bt-summary-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+.bt-summary-item {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  min-width: 170px;
+}
+.bt-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #718096; margin-bottom: 0.25rem; }
+.bt-amount { font-size: 1.25rem; font-weight: 700; color: #2d3748; }
+.bt-amount.positive { color: #276749; }
+.bt-amount.negative { color: #c53030; }
+
+.bt-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.bt-cal-day-header {
+  background: #edf2f7;
+  text-align: center;
+  padding: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #718096;
+  border-radius: 6px;
+}
+
+.bt-cal-day {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.5rem;
+  min-height: 80px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.bt-cal-day:hover { border-color: #3182ce; box-shadow: 0 2px 6px rgba(49,130,206,0.2); }
+.bt-cal-day.today { border-color: #3182ce; }
+.bt-cal-day.empty { background: transparent; box-shadow: none; cursor: default; pointer-events: none; }
+
+.bt-day-num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #4a5568;
+  margin-bottom: 0.25rem;
+}
+.bt-cal-day.today .bt-day-num {
+  background: #3182ce;
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bt-day-balance {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.bt-day-balance.positive { color: #276749; }
+.bt-day-balance.negative { color: #c53030; }
+
+.bt-day-events {
+  margin-top: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bt-day-event {
+  font-size: 0.68rem;
+  padding: 1px 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.bt-day-event.income  { background: #c6f6d5; color: #276749; }
+.bt-day-event.bill    { background: #fed7d7; color: #c53030; }
+.bt-day-event.savings { background: #bee3f8; color: #2b6cb0; }
+
+/* Day detail popup */
+.bt-day-detail {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bt-day-detail-inner {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 480px;
+  position: relative;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+.bt-detail-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: #e2e8f0;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bt-detail-balance { margin: 0.5rem 0 0.75rem; font-size: 1rem; }
+.bt-detail-table { width: 100%; border-collapse: collapse; }
+.bt-detail-table th,
+.bt-detail-table td { padding: 0.5rem 0.6rem; border-bottom: 1px solid #edf2f7; font-size: 0.88rem; text-align: left; }
+.bt-detail-table th { font-weight: 700; color: #4a5568; }
+.bt-detail-empty { color: #718096; font-size: 0.9rem; text-align: center; padding: 1rem 0; }
+
+/* Savings cards */
+.bt-savings-cards { display: flex; flex-wrap: wrap; gap: 1rem; }
+.bt-savings-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.1rem 1.3rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  min-width: 230px;
+  flex: 1;
+}
+.bt-savings-card h3 { font-size: 1rem; margin-bottom: 0.5rem; color: #2d3748; }
+.bt-savings-card .bt-progress-bar {
+  background: #edf2f7;
+  border-radius: 20px;
+  height: 8px;
+  margin: 0.5rem 0;
+  overflow: hidden;
+}
+.bt-savings-card .bt-progress-fill {
+  background: linear-gradient(90deg, #48bb78, #38a169);
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.4s;
+}
+.bt-savings-meta { font-size: 0.8rem; color: #718096; }
+.bt-savings-card-actions { margin-top: 0.6rem; display: flex; gap: 0.5rem; }
+
+/* Toast */
+.bt-toast {
+  background: #c6f6d5;
+  color: #276749;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* Category badge */
+.bt-badge {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #e2e8f0;
+  color: #4a5568;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .bt-cal-grid { grid-template-columns: repeat(7, 1fr); }
+  .bt-cal-day { min-height: 55px; padding: 0.3rem; }
+  .bt-day-balance, .bt-day-num { font-size: 0.68rem; }
+  .bt-day-event { display: none; }
+  .bt-summary-bar { flex-direction: column; }
+}

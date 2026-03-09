@@ -93,7 +93,9 @@
     "socket.io": "~2.1.1",
     "swagger-ui-dist": "^3.20.6",
     "terser": "^3.16.1",
-    "traverse": "^0.6.6"
+    "traverse": "^0.6.6",
+    "nodemailer": "^6.9.7",
+    "node-schedule": "^2.1.1"
   },
   "devDependencies": {
     "benv": "^3.3.0",
