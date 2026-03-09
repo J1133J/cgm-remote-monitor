@@ -24,3 +24,7 @@ npm-debug.log
 *.heapsnapshot
 
 /tmp
+
+# Household budget manager — local data & secrets
+budget/budget_data.json
+budget/config.json

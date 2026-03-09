@@ -1,0 +1,8 @@
+{
+  "smtp_host": "smtp.gmail.com",
+  "smtp_port": 587,
+  "email_sender": "your.email@gmail.com",
+  "email_password": "your_app_password_here",
+  "email_recipient": "your.email@gmail.com",
+  "days_ahead": 3
+}
