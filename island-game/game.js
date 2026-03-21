@@ -532,7 +532,7 @@
         body.add(mouth);
 
         // Arms
-        const armGeo = new THREE.CapsuleGeometry(0.055, 0.28, 4, 6);
+        const armGeo = new THREE.CylinderGeometry(0.055, 0.055, 0.28, 6);
         const lArm = new THREE.Mesh(armGeo, skinMat);
         lArm.position.set(-0.24, 0.62, 0);
         lArm.castShadow = true;
@@ -546,7 +546,7 @@
         body.add(rArm);
 
         // Legs
-        const legGeo = new THREE.CapsuleGeometry(0.07, 0.32, 4, 6);
+        const legGeo = new THREE.CylinderGeometry(0.07, 0.07, 0.32, 6);
         const lLeg = new THREE.Mesh(legGeo, pantsMat);
         lLeg.position.set(-0.10, 0.26, 0);
         lLeg.castShadow = true;
