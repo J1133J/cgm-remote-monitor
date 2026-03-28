@@ -109,6 +109,13 @@ function create(env, ctx) {
         "/clock.html":"clock.html"
     };
 
+    // Camera dashboard – render page and mount API router
+    app.get("/cameras", (req, res) => {
+        res.render("cameraindex.html", { locals: app.locals });
+    });
+    var camerasApi = require('./lib/server/cameras-api');
+    app.use('/cameras', bodyParser({ limit: '1mb' }), camerasApi);
+
 	Object.keys(appPages).forEach(function(page) {
 	        app.get(page, (req, res) => {
             res.render(appPages[page], {

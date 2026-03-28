@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Camera Dashboard</title>
+  <link rel="icon" href="/images/round1.png" type="image/png">
+  <link rel="stylesheet" href="/css/cameras.css">
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────────── -->
+  <header class="cam-header">
+    <div class="cam-header-left">
+      <a href="/" class="cam-btn cam-btn-icon" title="Back to Nightscout">&#8962;</a>
+      <h1 class="cam-title">Camera Dashboard</h1>
+    </div>
+    <div class="cam-header-actions">
+      <button id="btn-refresh-all" class="cam-btn cam-btn-icon" title="Refresh all cameras" onclick="CameraApp.refreshAll()">&#8635;</button>
+      <button id="btn-fullscreen-all" class="cam-btn cam-btn-icon" title="Toggle fullscreen" onclick="CameraApp.togglePageFullscreen()">&#9974;</button>
+      <button id="btn-settings" class="cam-btn cam-btn-icon" title="Settings" onclick="CameraApp.openSettings(null)">&#9881;</button>
+    </div>
+  </header>
+
+  <!-- ── Camera Grid ─────────────────────────────────────────────────── -->
+  <main class="cam-grid" id="cam-grid">
+
+    <!-- Row 1 – Google Cameras (3) -->
+    <div class="cam-tile" id="tile-1" data-cam-id="1">
+      <div class="cam-label" id="label-1">Google Camera 1</div>
+      <div class="cam-viewport" id="viewport-1">
+        <div class="cam-placeholder" id="placeholder-1">
+          <div class="cam-placeholder-icon">&#128247;</div>
+          <div class="cam-placeholder-text">Camera 1 not configured</div>
+          <button class="cam-configure-btn" onclick="CameraApp.openSettings(1)">Configure</button>
+        </div>
+      </div>
+      <div class="cam-bar">
+        <span class="cam-status-dot disconnected" id="dot-1" title="Disconnected"></span>
+        <span class="cam-status-text" id="status-text-1">Not configured</span>
+        <button class="cam-icon-btn" title="Fullscreen" onclick="CameraApp.toggleFullscreen(1)">&#10133;</button>
+      </div>
+    </div>
+
+    <div class="cam-tile" id="tile-2" data-cam-id="2">
+      <div class="cam-label" id="label-2">Google Camera 2</div>
+      <div class="cam-viewport" id="viewport-2">
+        <div class="cam-placeholder" id="placeholder-2">
+          <div class="cam-placeholder-icon">&#128247;</div>
+          <div class="cam-placeholder-text">Camera 2 not configured</div>
+          <button class="cam-configure-btn" onclick="CameraApp.openSettings(2)">Configure</button>
+        </div>
+      </div>
+      <div class="cam-bar">
+        <span class="cam-status-dot disconnected" id="dot-2" title="Disconnected"></span>
+        <span class="cam-status-text" id="status-text-2">Not configured</span>
+        <button class="cam-icon-btn" title="Fullscreen" onclick="CameraApp.toggleFullscreen(2)">&#10133;</button>
+      </div>
+    </div>
+
+    <div class="cam-tile" id="tile-3" data-cam-id="3">
+      <div class="cam-label" id="label-3">Google Camera 3</div>
+      <div class="cam-viewport" id="viewport-3">
+        <div class="cam-placeholder" id="placeholder-3">
+          <div class="cam-placeholder-icon">&#128247;</div>
+          <div class="cam-placeholder-text">Camera 3 not configured</div>
+          <button class="cam-configure-btn" onclick="CameraApp.openSettings(3)">Configure</button>
+        </div>
+      </div>
+      <div class="cam-bar">
+        <span class="cam-status-dot disconnected" id="dot-3" title="Disconnected"></span>
+        <span class="cam-status-text" id="status-text-3">Not configured</span>
+        <button class="cam-icon-btn" title="Fullscreen" onclick="CameraApp.toggleFullscreen(3)">&#10133;</button>
+      </div>
+    </div>
+
+    <!-- Row 2 – Nest Cameras (2) -->
+    <div class="cam-tile cam-tile-nest" id="tile-4" data-cam-id="4">
+      <div class="cam-label" id="label-4">Nest Camera 1</div>
+      <div class="cam-viewport" id="viewport-4">
+        <div class="cam-placeholder" id="placeholder-4">
+          <div class="cam-placeholder-icon">&#127968;</div>
+          <div class="cam-placeholder-text">Nest Camera 1 not configured</div>
+          <button class="cam-configure-btn" onclick="CameraApp.openSettings(4)">Configure</button>
+        </div>
+      </div>
+      <div class="cam-bar">
+        <span class="cam-status-dot disconnected" id="dot-4" title="Disconnected"></span>
+        <span class="cam-status-text" id="status-text-4">Not configured</span>
+        <button class="cam-icon-btn" title="Fullscreen" onclick="CameraApp.toggleFullscreen(4)">&#10133;</button>
+      </div>
+    </div>
+
+    <div class="cam-tile cam-tile-nest" id="tile-5" data-cam-id="5">
+      <div class="cam-label" id="label-5">Nest Camera 2</div>
+      <div class="cam-viewport" id="viewport-5">
+        <div class="cam-placeholder" id="placeholder-5">
+          <div class="cam-placeholder-icon">&#127968;</div>
+          <div class="cam-placeholder-text">Nest Camera 2 not configured</div>
+          <button class="cam-configure-btn" onclick="CameraApp.openSettings(5)">Configure</button>
+        </div>
+      </div>
+      <div class="cam-bar">
+        <span class="cam-status-dot disconnected" id="dot-5" title="Disconnected"></span>
+        <span class="cam-status-text" id="status-text-5">Not configured</span>
+        <button class="cam-icon-btn" title="Fullscreen" onclick="CameraApp.toggleFullscreen(5)">&#10133;</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── Settings Panel ─────────────────────────────────────────────── -->
+  <div class="settings-overlay hidden" id="settings-overlay" onclick="CameraApp.closeSettings()"></div>
+
+  <aside class="settings-panel hidden" id="settings-panel">
+    <div class="settings-header">
+      <h2>Camera Settings</h2>
+      <button class="settings-close" onclick="CameraApp.closeSettings()">&#10005;</button>
+    </div>
+
+    <div class="settings-body">
+
+      <!-- Camera selector tabs -->
+      <div class="cam-tabs" id="cam-tabs">
+        <button class="cam-tab active" data-tab="1" onclick="CameraApp.showCamTab(1, this)">Cam 1</button>
+        <button class="cam-tab" data-tab="2" onclick="CameraApp.showCamTab(2, this)">Cam 2</button>
+        <button class="cam-tab" data-tab="3" onclick="CameraApp.showCamTab(3, this)">Cam 3</button>
+        <button class="cam-tab" data-tab="4" onclick="CameraApp.showCamTab(4, this)">Nest 1</button>
+        <button class="cam-tab" data-tab="5" onclick="CameraApp.showCamTab(5, this)">Nest 2</button>
+      </div>
+
+      <!-- Per-camera config form -->
+      <div id="cam-config-form">
+
+        <div class="form-group">
+          <label for="cfg-name">Camera Name</label>
+          <input type="text" id="cfg-name" placeholder="e.g. Front Door" autocomplete="off" />
+        </div>
+
+        <div class="form-group">
+          <label for="cfg-type">Stream Type</label>
+          <select id="cfg-type" onchange="CameraApp.onStreamTypeChange()">
+            <option value="">&#8211; Select type &#8211;</option>
+            <option value="mjpeg">MJPEG (Motion JPEG URL)</option>
+            <option value="hls">HLS (.m3u8 stream URL)</option>
+            <option value="iframe">Web Embed (iframe URL)</option>
+            <option value="nestsdm">Nest SDM API (WebRTC &#8212; auto)</option>
+          </select>
+        </div>
+
+        <!-- URL input: shown for mjpeg / hls / iframe -->
+        <div id="cfg-url-group" class="form-group">
+          <label for="cfg-url">Stream URL</label>
+          <input type="url" id="cfg-url" placeholder="https://..." autocomplete="off" />
+          <small id="cfg-url-hint">Enter the direct stream URL for this camera.</small>
+        </div>
+
+        <!-- Nest SDM device picker -->
+        <div id="cfg-nestsdm-group" class="form-group hidden">
+          <label for="cfg-nest-device">Nest Device</label>
+          <select id="cfg-nest-device">
+            <option value="">&#8211; Authorize Google first &#8211;</option>
+          </select>
+          <div class="btn-row">
+            <button class="btn-google" onclick="CameraApp.authorizeNest()">Sign in with Google</button>
+            <button class="btn-secondary" onclick="CameraApp.refreshNestDevices()">&#8635; Refresh</button>
+          </div>
+          <div id="nest-auth-status" class="status-msg"></div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-primary" onclick="CameraApp.saveCamera()">Save</button>
+          <button class="btn-danger" onclick="CameraApp.clearCamera()">Clear</button>
+        </div>
+      </div>
+
+      <!-- Google Nest SDM info section -->
+      <div class="settings-section">
+        <h3>Google Nest SDM API Setup</h3>
+        <p>To use Nest cameras via WebRTC, set these environment variables on the server:</p>
+        <ul class="env-list">
+          <li><code>CAMERA_GOOGLE_CLIENT_ID</code></li>
+          <li><code>CAMERA_GOOGLE_CLIENT_SECRET</code></li>
+          <li><code>CAMERA_GOOGLE_PROJECT_ID</code></li>
+        </ul>
+        <p>Then select <strong>Nest SDM API</strong> as the stream type and sign in with your Google account.</p>
+        <div id="sdm-server-status" class="status-msg"></div>
+      </div>
+
+      <!-- Stream type help section -->
+      <div class="settings-section">
+        <h3>Stream Type Guide</h3>
+        <dl class="type-guide">
+          <dt>MJPEG</dt>
+          <dd>Direct motion-JPEG URL (e.g. <code>http://camera/video.cgi</code>). Works with most IP cameras.</dd>
+          <dt>HLS</dt>
+          <dd>HTTP Live Streaming URL ending in <code>.m3u8</code>. Use go2rtc or MediaMTX to convert RTSP to HLS.</dd>
+          <dt>Web Embed</dt>
+          <dd>Any webpage URL (shown in an iframe). Use for cameras with a web viewer.</dd>
+          <dt>Nest SDM API</dt>
+          <dd>Official Google Nest WebRTC streaming via the Smart Device Management API. Requires Google authorization.</dd>
+        </dl>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ── Single-camera fullscreen overlay ───────────────────────────── -->
+  <div class="fullscreen-overlay hidden" id="fullscreen-overlay">
+    <div class="fullscreen-toolbar">
+      <span class="fullscreen-label" id="fullscreen-label"></span>
+      <button class="fullscreen-close" onclick="CameraApp.closeFullscreen()">&#10005; Close</button>
+    </div>
+    <div class="fullscreen-content" id="fullscreen-content"></div>
+  </div>
+
+  <!-- HLS.js (loaded async; cameras.js waits for it) -->
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js" crossorigin="anonymous"></script>
+  <script src="/js/cameras.js"></script>
+
+</body>
+</html>
