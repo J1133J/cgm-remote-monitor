@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>List Photo Cart App</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <span class="logo">🛒</span>
+  <h1>List Photo Cart App</h1>
+  <span style="margin-left:auto;font-size:.8rem;opacity:.7">Whole Foods on Amazon</span>
+</header>
+
+<main>
+
+  <!-- Nav tabs -->
+  <nav class="nav-tabs" role="tablist">
+    <button class="nav-tab active" data-tab="upload-section">📷 Upload List</button>
+    <button class="nav-tab" data-tab="prefs-section">⭐ Preferences</button>
+    <button class="nav-tab" data-tab="setup-section">⚙️ Setup</button>
+  </nav>
+
+  <!-- ── Upload panel ── -->
+  <section id="upload-section" class="tab-panel visible">
+    <div class="card">
+      <h2>📋 Upload Your Shopping List</h2>
+      <div id="drop-zone">
+        <input type="file" id="file-input" accept="image/*">
+        <div class="icon">📷</div>
+        <p>Drop a photo of your list here, or click to choose</p>
+        <p class="hint">Supports handwritten, printed, or mixed lists &bull; JPG, PNG, HEIC, WEBP</p>
+      </div>
+
+      <div id="preview-wrap">
+        <img id="preview-img" alt="List preview">
+      </div>
+
+      <div class="upload-actions">
+        <button class="btn-secondary" id="btn-clear" disabled>Clear</button>
+        <button class="btn-primary" id="btn-process" disabled>Process List</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Items / selection panel ── -->
+  <section id="items-section" class="tab-panel card">
+    <h2>🧺 Items Found</h2>
+    <div class="item-summary">
+      <span class="badge badge-total" id="badge-total">0 items</span>
+      <span class="badge badge-auto" id="badge-auto">0 auto-matched</span>
+      <span class="badge badge-selection" id="badge-sel">0 need selection</span>
+    </div>
+
+    <div id="items-list"></div>
+
+    <div class="cart-actions">
+      <button class="btn-primary" id="btn-add-cart">Add All to Cart →</button>
+    </div>
+  </section>
+
+  <!-- ── Progress panel ── -->
+  <section id="progress-section" class="tab-panel card">
+    <h2>🛒 Adding to Cart…</h2>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="progress-log" id="progress-log"></div>
+    <div class="cart-actions" style="margin-top:16px">
+      <button class="btn-secondary" id="btn-new-list">Start New List</button>
+      <button class="btn-primary" id="btn-open-cart" style="display:none" onclick="">Open Amazon Cart</button>
+    </div>
+  </section>
+
+  <!-- ── Preferences panel ── -->
+  <section id="prefs-section" class="tab-panel card">
+    <h2>⭐ Saved Preferences</h2>
+    <p style="font-size:.88rem;color:var(--muted);margin-bottom:16px">
+      When you select a product for an item, it's saved here so future uploads
+      automatically match it. Delete any preference to be asked again.
+    </p>
+    <div id="prefs-list"></div>
+  </section>
+
+  <!-- ── Setup panel ── -->
+  <section id="setup-section" class="tab-panel card">
+    <h2>⚙️ Setup &amp; Configuration</h2>
+
+    <div class="setup-notice">
+      Your credentials are stored only in the <code>.env</code> file on this machine
+      and never sent anywhere except to Amazon's own website.
+    </div>
+
+    <p style="font-size:.9rem;margin-bottom:20px">
+      Edit the <code>.env</code> file in the app directory with your Amazon credentials
+      and Claude API key, then restart the server. Use the buttons below to connect to
+      Amazon and sync your order history.
+    </p>
+
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:360px">
+      <button class="btn-primary" id="btn-login-amazon">
+        🔑 Login to Amazon (opens browser)
+      </button>
+      <button class="btn-secondary" id="btn-sync-history">
+        🔄 Sync Whole Foods Order History
+      </button>
+    </div>
+
+    <hr style="margin:24px 0;border:none;border-top:1px solid var(--border)">
+
+    <h2 style="margin-bottom:12px">How it works</h2>
+    <ol style="font-size:.9rem;line-height:1.8;padding-left:20px;color:var(--muted)">
+      <li>Take a photo of your grocery list (handwritten or printed).</li>
+      <li>Upload it — Claude AI reads every item from the image.</li>
+      <li>Items matched to a saved preference are queued automatically.</li>
+      <li>Items with no preference are searched on Amazon Whole Foods; you pick one.</li>
+      <li>All items are added to your Amazon cart. Open the cart to checkout!</li>
+    </ol>
+  </section>
+
+</main>
+
+<div id="toast"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
